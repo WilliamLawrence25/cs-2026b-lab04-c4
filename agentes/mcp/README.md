@@ -22,3 +22,14 @@ El servidor usa datos ficticios en memoria. Los borradores solo existen durante
 el proceso y se pierden al finalizar; crear uno no confirma la reserva ni modifica
 el inventario. Las consultas de vencimientos y multas reutilizan las reglas del
 dominio en `src/prestamos/dominio.py`.
+
+## E3: pruebas e Inspector
+
+Ejecuta las pruebas de contrato y regresión con:
+
+```bash
+.venv/bin/python -m pytest tests/test_servidor_mcp.py
+```
+
+La guía para MCP Inspector y las tres capturas requeridas está en
+[`pruebas/inspector.md`](../../pruebas/inspector.md).

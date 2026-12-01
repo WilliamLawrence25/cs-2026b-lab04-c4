@@ -59,3 +59,26 @@ llamadas y respuestas MCP. Las rutas por defecto son:
 El adaptador inicia el servidor local por `stdio` en cada llamada. El espía
 registra intercambios lógicos `tools/call` y su tamaño/latencia, no captura bytes
 crudos del transporte.
+
+## E5: conexión desde VS Code
+
+La configuración del editor está en [`.vscode/mcp.json`](../../.vscode/mcp.json)
+y el guion/registro de las consultas está en
+[`uso-en-host.md`](../../uso-en-host.md). La prueba de este workspace conectó
+las herramientas en el Local harness, pero no expuso el prompt
+`aviso_vencimiento`. El Copilot harness nativo tampoco ofrece el selector de
+prompts MCP.
+
+## E6: análisis del protocolo
+
+Desde la raíz del proyecto, ejecuta `.venv/bin/python cliente/traza_mcp.py` para
+generar el diagrama Mermaid desde el tráfico E4 y medir latencias, bytes y el
+tamaño comparado del catálogo. El análisis y sus limitaciones están en
+[`protocolo.md`](./protocolo.md); el diagrama queda en
+[`agentes/trazas/e4-mcp-biblio.mmd`](../trazas/e4-mcp-biblio.mmd).
+
+## E7: auditoría y controles
+
+Ejecuta `.venv/bin/python cliente/auditar.py` para revisar el catálogo MCP local.
+Las reglas, la lista de verificación y el alcance de la auditoría están en
+[`seguridad.md`](../../seguridad.md).

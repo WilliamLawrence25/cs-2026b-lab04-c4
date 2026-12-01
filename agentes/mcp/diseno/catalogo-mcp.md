@@ -43,3 +43,11 @@ Los recursos son de solo lectura y el host decide cuándo incluirlos como contex
 `crear_reserva_borrador` **crea una solicitud**, no una reserva confirmada. La operación no llama a `ServicioPrestamos.crear_reserva()`, no decrementa `Libro.copias_disponibles`, no notifica a un estudiante y no invoca servicios externos. Solo agrega una entrada nueva con referencia seudónima y estado `PENDIENTE_REVISION`; la clave idempotente evita duplicados accidentales. El personal puede revisar la solicitud y decidir por separado si la convierte en una reserva usando el flujo normal. No se exponen herramientas de actualización, cancelación, borrado ni confirmación.
 
 El efecto persistente del borrador es deliberadamente limitado y auditable; la anotación `destructiveHint=false` no sustituye las guardas anteriores. La implementación debe rechazar entradas inválidas antes de escribir y cubrir la idempotencia con pruebas de contrato en E3.
+
+## E6: optimización del catálogo
+
+Se acortaron las descripciones publicadas en `tools/list` y las descripciones de
+parámetros para reducir repetición sin eliminar la operación, sus límites ni
+sus guardas de seguridad. Se conservaron las cuatro herramientas, sus nombres,
+parámetros, esquemas y efectos. La comparación de tamaño y el análisis del
+tráfico están documentados en [`../protocolo.md`](../protocolo.md).

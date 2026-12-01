@@ -125,8 +125,8 @@ def _limite_valido(limite: int, minimo: int, maximo: int) -> None:
 
 @server.tool(
     description=(
-        "Busca libros por coincidencia parcial, sin distinguir mayúsculas, en título o ISBN. "
-        "Solo usa datos ficticios y no modifica ejemplares."
+        "Busca por texto parcial del título o ISBN, sin distinguir mayúsculas. "
+        "Devuelve ISBN, título y copias; solo datos ficticios."
     ),
     annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False),
     structured_output=True,
@@ -135,14 +135,14 @@ def buscar_libro(
     consulta: Annotated[
         str,
         Field(
-            description="Texto parcial del título o ISBN, entre 2 y 120 caracteres.",
+            description="Texto parcial del título o ISBN (2–120 caracteres).",
             min_length=2,
             max_length=120,
         ),
     ],
     limite: Annotated[
         int,
-        Field(description="Máximo de resultados: entero entre 1 y 25.", ge=1, le=25),
+        Field(description="Máximo de resultados (1–25).", ge=1, le=25),
     ] = 10,
 ) -> list[LibroEncontrado]:
     consulta = consulta.strip() if isinstance(consulta, str) else ""
@@ -167,8 +167,8 @@ def buscar_libro(
 
 @server.tool(
     description=(
-        "Lista préstamos vencidos a la fecha indicada. La fecha de corte incluye todo ese día; "
-        "los préstamos devueltos se excluyen y no se exponen datos personales."
+        "Lista préstamos vencidos al final de la fecha indicada; excluye devueltos "
+        "y datos personales."
     ),
     annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False),
     structured_output=True,
@@ -177,13 +177,13 @@ def prestamos_vencidos(
     fecha_corte: Annotated[
         str,
         Field(
-            description="Fecha de corte con formato YYYY-MM-DD; incluye todo ese día.",
+            description="Fecha YYYY-MM-DD; incluye todo el día.",
             pattern=r"^\d{4}-\d{2}-\d{2}$",
         ),
     ],
     limite: Annotated[
         int,
-        Field(description="Máximo de resultados: entero entre 1 y 100.", ge=1, le=100),
+        Field(description="Máximo de resultados (1–100).", ge=1, le=100),
     ] = 50,
 ) -> list[PrestamoVencido]:
     corte = _fecha_iso(fecha_corte, "fecha_corte")
@@ -208,8 +208,7 @@ def prestamos_vencidos(
 
 @server.tool(
     description=(
-        "Calcula días cobrables y multa usando Multa.calcular_monto_atraso; "
-        "excluye domingos y no persiste el cálculo."
+        "Calcula días cobrables y multa; excluye domingos y no guarda el cálculo."
     ),
     annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False),
     structured_output=True,
@@ -218,20 +217,20 @@ def calcular_multa_atraso(
     fecha_limite: Annotated[
         str,
         Field(
-            description="Fecha de vencimiento con formato YYYY-MM-DD.",
+            description="Fecha YYYY-MM-DD.",
             pattern=r"^\d{4}-\d{2}-\d{2}$",
         ),
     ],
     fecha_devolucion: Annotated[
         str,
         Field(
-            description="Fecha de devolución con formato YYYY-MM-DD.",
+            description="Fecha YYYY-MM-DD.",
             pattern=r"^\d{4}-\d{2}-\d{2}$",
         ),
     ],
     tarifa_diaria: Annotated[
         float,
-        Field(description="Tarifa en soles entre 0 y 1000.", ge=0, le=1000),
+        Field(description="Tarifa diaria en soles (0–1000).", ge=0, le=1000),
     ] = 2.0,
 ) -> CalculoMulta:
     limite = _fecha_iso(fecha_limite, "fecha_limite")
@@ -261,8 +260,8 @@ def calcular_multa_atraso(
 
 @server.tool(
     description=(
-        "Crea un borrador de reserva pendiente de revisión humana. No confirma la reserva, "
-        "no modifica inventario y admite reintentos idempotentes."
+        "Crea un borrador PENDIENTE_REVISION; no confirma ni cambia inventario. "
+        "Los reintentos son idempotentes."
     ),
     annotations=ToolAnnotations(
         readOnlyHint=False,
@@ -274,13 +273,13 @@ def calcular_multa_atraso(
 def crear_reserva_borrador(
     isbn: Annotated[
         str,
-        Field(description="ISBN-10 o ISBN-13 válido, existente en el catálogo."),
+        Field(description="ISBN-10/13 válido de un libro existente."),
     ],
     estudiante_ref: Annotated[
         str,
         Field(
             description=(
-                "Referencia seudónima de 6–64 caracteres ASCII; no envíes CUI ni correo."
+                "Referencia seudónima ASCII (6–64); nunca CUI ni correo."
             ),
             min_length=6,
             max_length=64,
@@ -289,7 +288,7 @@ def crear_reserva_borrador(
     ],
     idempotency_key: Annotated[
         str,
-        Field(description="UUID versión 4 para que los reintentos no dupliquen borradores."),
+        Field(description="UUID v4 para idempotencia."),
     ],
 ) -> ReservaBorrador:
     isbn_normalizado = _isbn_normalizado(isbn)

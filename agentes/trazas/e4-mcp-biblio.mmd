@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    participant A as Agente E4
+    participant S as Servidor MCP
+    A->>S: tools/call: buscar_libro
+    S-->>A: ERROR, 442 B, 181.813 ms
+    A->>S: tools/call: buscar_libro
+    S-->>A: OK, 351 B, 231.849 ms
+    A->>S: tools/call: prestamos_vencidos
+    S-->>A: OK, 528 B, 191.897 ms
+    A->>S: tools/call: crear_reserva_borrador
+    S-->>A: OK, 604 B, 180.175 ms
+    Note over A,S: Intercambios logicos capturados; no incluye initialize ni tools/list

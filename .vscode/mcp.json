@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "bibliounsa": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "-m",
+        "agentes.mcp.servidor"
+      ]
+    }
+  }
+}

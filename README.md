@@ -276,3 +276,59 @@ Los pasos cuentan decisiones incluida la respuesta final; las acciones cuentan l
 \** El contexto multiagente suma los historiales de cinco participantes y no equivale al de una llamada individual.
 
 Para las evidencias y la interpretación completa de las métricas, consulta [observacion.md](observacion.md). El repositorio del proyecto es [github.com/WilliamLawrence25/cs-2026b-lab04-c4](https://github.com/WilliamLawrence25/cs-2026b-lab04-c4).
+
+## Servidor MCP (Lab 11)
+
+BiblioUNSA publica un servidor MCP local con transporte `stdio` y SDK Python
+`mcp>=2`. El protocolo se negocia con el host; la prueba local utilizó MCP
+`2025-11-25`. El catálogo ofrece `buscar_libro`, `prestamos_vencidos` y
+`calcular_multa_atraso` como herramientas de lectura, además de
+`crear_reserva_borrador` como única herramienta de escritura. Esta última solo
+crea un borrador pendiente; no confirma reservas ni modifica inventario.
+
+El catálogo, los recursos, el prompt y sus contratos están descritos en
+[catálogo MCP](agentes/mcp/diseno/catalogo-mcp.md). El servidor utiliza datos
+ficticios en memoria y no se conecta a servicios externos. La configuración y
+las observaciones de conexión con VS Code están en
+[uso-en-host.md](uso-en-host.md); en la sesión probada, el host no expuso el
+prompt MCP `aviso_vencimiento`. Para probar el servidor en el workspace, abre
+la carpeta raíz, inicia `bibliounsa` desde **MCP: List Servers** y usa una sesión
+Local de Copilot Chat.
+
+Para instalar dependencias y explorar el servidor desde la raíz:
+
+```bash
+.venv/bin/python -m pip install -r agentes/mcp/requirements.txt
+.venv/bin/python cliente/explorar.py
+```
+
+La secuencia medida de E4 está en
+[diagrama Mermaid](agentes/trazas/e4-mcp-biblio.mmd):
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as Agente E4
+    participant S as Servidor MCP
+    A->>S: buscar_libro (consulta inválida)
+    S-->>A: Error de validación
+    A->>S: buscar_libro (consulta corregida)
+    S-->>A: Clean Code, 2 copias
+    A->>S: prestamos_vencidos
+    S-->>A: 1 préstamo vencido
+    A->>S: crear_reserva_borrador (tras aprobación E4)
+    S-->>A: PENDIENTE_REVISION
+```
+
+El analizador y sus métricas se documentan en [protocolo.md](agentes/mcp/protocolo.md). Para auditar
+el catálogo local, ejecuta `.venv/bin/python cliente/auditar.py`; la
+[lista de verificación de seguridad](seguridad.md) registra el alcance y las
+limitaciones de la auditoría. La decisión arquitectónica está en
+[ADR-011](docs/architecture/adr/011-servidor-mcp.md).
+
+Las pruebas principales del servidor MCP y las nuevas pruebas del analizador y
+auditor se ejecutan con:
+
+```bash
+.venv/bin/python -m pytest tests/test_servidor_mcp.py tests/test_traza_mcp.py tests/test_auditar_mcp.py
+```

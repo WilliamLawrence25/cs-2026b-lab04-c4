@@ -1,0 +1,70 @@
+{
+  "modelo": "ModeloInteractivo",
+  "decisiones": [
+    {
+      "paso": 1,
+      "respuesta": "{\"pensamiento\":\"Probaré una búsqueda demasiado corta para observar el error MCP y corregir el argumento con el mensaje recibido.\",\"accion\":\"buscar_libro\",\"args\":{\"consulta\":\"C\"}}",
+      "decision": {
+        "pensamiento": "Probaré una búsqueda demasiado corta para observar el error MCP y corregir el argumento con el mensaje recibido.",
+        "accion": "buscar_libro",
+        "args": {
+          "consulta": "C"
+        }
+      },
+      "contrato": "valida",
+      "motivo": ""
+    },
+    {
+      "paso": 2,
+      "respuesta": "{\"pensamiento\":\"El servidor exige al menos dos caracteres; repetiré con el título solicitado.\",\"accion\":\"buscar_libro\",\"args\":{\"consulta\":\"Clean Code\"}}",
+      "decision": {
+        "pensamiento": "El servidor exige al menos dos caracteres; repetiré con el título solicitado.",
+        "accion": "buscar_libro",
+        "args": {
+          "consulta": "Clean Code"
+        }
+      },
+      "contrato": "valida",
+      "motivo": ""
+    },
+    {
+      "paso": 3,
+      "respuesta": "{\"pensamiento\":\"Con el catálogo identificado, consultaré los préstamos vencidos a la fecha indicada.\",\"accion\":\"prestamos_vencidos\",\"args\":{\"fecha_corte\":\"2026-12-01\"}}",
+      "decision": {
+        "pensamiento": "Con el catálogo identificado, consultaré los préstamos vencidos a la fecha indicada.",
+        "accion": "prestamos_vencidos",
+        "args": {
+          "fecha_corte": "2026-12-01"
+        }
+      },
+      "contrato": "valida",
+      "motivo": ""
+    },
+    {
+      "paso": 4,
+      "respuesta": "{\"pensamiento\":\"Las consultas confirman el libro y el contexto de vencimientos; solicitaré un borrador pendiente, sin confirmar ni descontar stock.\",\"accion\":\"crear_reserva_borrador\",\"args\":{\"isbn\":\"978-0132350884\",\"estudiante_ref\":\"demo_e4_01\",\"idempotency_key\":\"123e4567-e89b-42d3-a456-426614174000\"}}",
+      "decision": {
+        "pensamiento": "Las consultas confirman el libro y el contexto de vencimientos; solicitaré un borrador pendiente, sin confirmar ni descontar stock.",
+        "accion": "crear_reserva_borrador",
+        "args": {
+          "isbn": "978-0132350884",
+          "estudiante_ref": "demo_e4_01",
+          "idempotency_key": "123e4567-e89b-42d3-a456-426614174000"
+        }
+      },
+      "contrato": "valida",
+      "motivo": ""
+    },
+    {
+      "paso": 5,
+      "respuesta": "{\"pensamiento\":\"El servidor devolvió el borrador pendiente tras la aprobación humana y las dos consultas; puedo resumir sin afirmar que se confirmó la reserva.\",\"final\":\"Se encontró Clean Code (ISBN 978-0132350884) con 2 copias disponibles. La consulta de vencimientos al 2026-12-01 identificó 1 préstamo vencido. Tras aprobación humana se creó el borrador  pendiente de revisión; no se confirmó la reserva ni se descontó inventario.\"}",
+      "decision": {
+        "pensamiento": "El servidor devolvió el borrador pendiente tras la aprobación humana y las dos consultas; puedo resumir sin afirmar que se confirmó la reserva.",
+        "final": "Se encontró Clean Code (ISBN 978-0132350884) con 2 copias disponibles. La consulta de vencimientos al 2026-12-01 identificó 1 préstamo vencido. Tras aprobación humana se creó el borrador  pendiente de revisión; no se confirmó la reserva ni se descontó inventario."
+      },
+      "contrato": "valida",
+      "motivo": ""
+    }
+  ],
+  "contexto_final_caracteres": 5021
+}

@@ -44,15 +44,25 @@ class Multa:
     def calcular_dias_retraso(self) -> int:
         pass
 
-    def calcular_monto_atraso(self, fecha_limite: datetime, fecha_devolucion: datetime, tarifa_diaria: float = 2.0) -> float:
+    @staticmethod
+    def calcular_dias_cobrables(fecha_limite: datetime, fecha_devolucion: datetime) -> int:
         if fecha_devolucion <= fecha_limite:
-            return 0.0
+            return 0
         fecha = fecha_limite.date() + timedelta(days=1)
         dias = 0
         while fecha <= fecha_devolucion.date():
             if fecha.weekday() != 6:
                 dias += 1
             fecha += timedelta(days=1)
+        return dias
+
+    def calcular_monto_atraso(
+        self,
+        fecha_limite: datetime,
+        fecha_devolucion: datetime,
+        tarifa_diaria: float = 2.0,
+    ) -> float:
+        dias = self.calcular_dias_cobrables(fecha_limite, fecha_devolucion)
         self.monto = round(dias * tarifa_diaria, 2)
         return self.monto
 
